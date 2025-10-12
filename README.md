@@ -7,8 +7,8 @@ This repository contains the source code and CI/CD workflow for building, testin
 
 ## 📐 Project Architecture
 This project uses a dual-repository approach to separate application from infrastructure concerns, both automated via GitHub Actions.
-<div align="center">!
-  [Gitops (1)](https://github.com/user-attachments/assets/2f6bbb10-513d-4b5d-882e-59777eebb622)
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/cde9d26b-8508-46cb-9375-52b7f33692d7" width="600px" alt="GitOps Automation">
 </div>
 
 ## 🚀 Application Workflow (`main.yml`)
