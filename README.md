@@ -8,7 +8,7 @@ This repository contains the source code and CI/CD workflow for building, testin
 ## 📐 Project Architecture
 This project uses a dual-repository approach to separate application from infrastructure concerns, both automated via GitHub Actions.
 
-## 🚀 Application Workflow (`vprofile-actions.yml`)
+## 🚀 Application Workflow (`main.yml`)
 The GitHub Actions workflow automates the full lifecycle of the application.
 
 ### 1. Testing Job
