@@ -1,23 +1,44 @@
-# Prerequisites
-#####
-- JDK 11
-- Maven 3
-- MySQL 8 
 
-# Technologies 
-- Spring MVC
-- Spring Security
-- Spring Data JPA
+# GitOps CI/CD Pipeline for a Application on EKS
+
+This repository contains the source code and CI/CD workflow for building, testing, and deploying a containerized application to an Amazon EKS cluster. It is the application half of a two-repository GitOps project.
+
+**Infrastructure Repository:** [AWS-GitOpsAutomation-IaC
+
+## 📐 Project Architecture
+This project uses a dual-repository approach to separate application from infrastructure concerns, both automated via GitHub Actions.
+
+## 🚀 Application Workflow (`vprofile-actions.yml`)
+The GitHub Actions workflow automates the full lifecycle of the application.
+
+### 1. Testing Job
+- Maven Test
+- Checkstyle
+- SonarQube Scan
+
+### 2. BUILD_AND_PUBLISH Job
+- Build Docker Image
+- Push to Amazon ECR
+
+### 3. DeployToEKS Job
+- Configure AWS & Kubectl
+- Create ECR Pull Secret
+- Deploy with Helm
+
+## 🛠️ Tools Used
+- GitHub Actions
 - Maven
-- JSP
-- MySQL
-# Database
-Here,we used Mysql DB 
-MSQL DB Installation Steps for Linux ubuntu 14.04:
-- $ sudo apt-get update
-- $ sudo apt-get install mysql-server
+- Checkstyle & SonarQube
+- Docker
+- Amazon ECR
+- Helm
+- Amazon EKS
 
-Then look for the file :
-- /src/main/resources/db_backup.sql
-- db_backup.sql file is a mysql dump file.we have to import this dump to mysql db server
-- > mysql -u <user_name> -p accounts < db_backup.sql
+## 🚀 Getting Started
+1. Ensure infrastructure from IaC repo is deployed.
+2. Fork this repository.
+3. Configure GitHub Secrets:
+   - `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
+   - `REGISTRY`
+   - `SONAR_URL`, `SONAR_TOKEN`
+4. Trigger workflow via `Actions` tab using `workflow_dispatch`.
